@@ -1,0 +1,19 @@
+[Unit]
+Description=Pi signed profile loopback backend
+After=network.target
+
+[Service]
+Type=simple
+User=pi-profile
+Group=pi-profile
+ExecStart=/usr/bin/node /opt/pi-profile-sync/bin/pi-profile-sync.js serve 8787 /var/lib/pi-profile/current/profile.json /etc/pi-profile/signing.pub.pem /etc/pi-profile/bearer.token /var/lib/pi-profile/current/private.json /var/lib/pi-profile/current/history.json /var/lib/pi-profile/archive
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

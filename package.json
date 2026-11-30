@@ -1,0 +1,13 @@
+{
+  "name": "pi-profile-sync",
+  "version": "0.3.0",
+  "description": "Signed, read-only Pi profile synchronization",
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "keywords": ["pi-package"],
+  "bin": { "pi-profile-sync": "./bin/pi-profile-sync.js" },
+  "pi": { "extensions": ["./extension/index.ts"] },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*" },
+  "files": ["bin/", "extension/", "lib/", "deploy/", "README.md"],
+  "scripts": { "test": "node --test", "test:pi": "PI_PROFILE_TEST_PI=1 node --test test/pi.test.js" }
+}
